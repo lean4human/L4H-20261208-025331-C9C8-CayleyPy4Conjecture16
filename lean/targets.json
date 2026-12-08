@@ -9,5 +9,76 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-025331-C9C8-CayleyPy4Conjecture16",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(k\\in\\{3,4,5\\}\\), \\(N>k\\), and \\(0\\le L\\le N\\). The vertices of the Schreier graph \\(\\mathrm{Gr}(L,N,k)\\) of \\(S_N/(S_L\\times S_{N-L})\\) are the words of length \\(N\\) with exactly \\(L\\) zeros and \\(N-L\\) ones. A move applies \\((i,i+1,\\ldots,i+k-1)\\) or its inverse to the positions of a word, with \\(0\\le i\\le N-k\\). Thus it rotates a contiguous length-\\(k\\) block by one position in either direction. The distinguished central word is \\(c=0^L1^{N-L}\\).\n\nFor a statistic \\(D(k,L,N)\\), consider the three assertions of Conjecture 16.\n\n1. For \\(k=3\\) and \\(L\\ge 2\\) (the paper prints “\\(L\\ge 2\\)(?)”),\n   \\[D(3,L,N)=\\left\\lceil\\frac{L(N-L)}{2}\\right\\rceil.\\]\n2. For \\(k=4\\) and \\(L\\ge 2\\),\n   \\[D(4,L,N)=\n   \\begin{cases}\n   (L/3)(N-L), & 3\\mid L,\\\\\n   \\left\\lfloor\\frac{L(N-L)+2}{3}\\right\\rfloor, & 3\\nmid L.\n   \\end{cases}\\]\n3. For \\(k=5\\), “\\(N,L,N-L\\) large enough” means that there is a single cutoff \\(C\\) such that the equality holds for every pair with \\(L\\ge C\\) and \\(N-L\\ge C\\).\n   \\[D(5,L,N)=\\left\\lfloor\\frac{LN+2}{4}\\right\\rfloor\n   -2\\left\\lfloor\\frac{L^2}{8}\\right\\rfloor\n   -\\mathbf 1_{L\\equiv 2\\pmod 4}\\,\\mathbf 1_{N\\equiv 2\\pmod 4}.\\]\n\nDo all three assertions hold with \\(D\\) equal to the graph diameter \\(\\max_{x,y}d(x,y)\\), or do all three hold with \\(D\\) equal to the eccentricity \\(\\max_y d(c,y)\\) of the central word?",
+          "title": "CayleyPy-4 Conjecture 16 on inverse-closed consecutive-cycle Schreier graphs",
+          "value": "These formulas specify exact distances in the consecutive-cycle Schreier graphs. The two choices for D distinguish the longest distance from the specified binary word from the longest distance over all starting words."
+        },
+        "zh": {
+          "statement": "设 \\(k\\in\\{3,4,5\\}\\)、\\(N>k\\) 且 \\(0\\le L\\le N\\)。\\(S_N/(S_L\\times S_{N-L})\\) 的施赖尔图 \\(\\mathrm{Gr}(L,N,k)\\) 以长度为 \\(N\\)、恰有 \\(L\\) 个零和 \\(N-L\\) 个一的二进制词为顶点。每步在词的位置上施加循环 \\((i,i+1,\\ldots,i+k-1)\\) 或其逆，其中 \\(0\\le i\\le N-k\\)。也就是把一个连续的长 \\(k\\) 区块向左或向右循环移一位。指定的中心词为 \\(c=0^L1^{N-L}\\)。\n\n对距离统计量 \\(D(k,L,N)\\)，猜想 16 包含以下三个条款。\n\n1. 当 \\(k=3\\)、\\(L\\ge 2\\) 时（原文在“\\(L\\ge 2\\)”后标有问号），\n   \\[D(3,L,N)=\\left\\lceil\\frac{L(N-L)}{2}\\right\\rceil.\\]\n2. 当 \\(k=4\\)、\\(L\\ge 2\\) 时，\n   \\[D(4,L,N)=\n   \\begin{cases}\n   (L/3)(N-L), & 3\\mid L,\\\\\n   \\left\\lfloor\\frac{L(N-L)+2}{3}\\right\\rfloor, & 3\\nmid L.\n   \\end{cases}\\]\n3. 当 \\(k=5\\) 时，“\\(N,L,N-L\\) 充分大”指存在统一下界 \\(C\\)，对所有满足 \\(L\\ge C\\) 且 \\(N-L\\ge C\\) 的参数对都有\n   \\[D(5,L,N)=\\left\\lfloor\\frac{LN+2}{4}\\right\\rfloor\n   -2\\left\\lfloor\\frac{L^2}{8}\\right\\rfloor\n   -\\mathbf 1_{L\\equiv 2\\pmod 4}\\,\\mathbf 1_{N\\equiv 2\\pmod 4}.\\]\n\n取 \\(D\\) 为图的直径 \\(\\max_{x,y}d(x,y)\\) 或中心词的离心率 \\(\\max_y d(c,y)\\)，是否至少有一种取法使三个条款同时成立？",
+          "title": "CayleyPy-4 猜想 16：逆闭连续循环施赖尔图的直径",
+          "value": "这些公式刻画连续循环施赖尔图的精确距离。D 的两种取法分别对应从指定二进制词出发的最大距离和遍历所有起点得到的最大距离。"
+        }
+      },
+      "source": {
+        "authors": [
+          "A. Chervov",
+          "F. Levkovich-Maslyuk",
+          "A. Smolensky",
+          "F. Khafizov",
+          "I. Kiselev",
+          "D. Melnikov",
+          "I. Koltsov",
+          "S. Kudashev",
+          "D. Shiltsov",
+          "M. Obozov",
+          "S. Krymskii",
+          "V. Kirova",
+          "E.V. Konstantinova",
+          "A. Soibelman",
+          "S. Galkin",
+          "L. Grunwald",
+          "A. Kotov",
+          "A. Alexandrov",
+          "S. Lytkin",
+          "D. Fedoriaka",
+          "A. Chevychelov",
+          "Z. Kogan",
+          "A. Natyrova",
+          "L. Cheldieva",
+          "O. Nikitina",
+          "S. Fironov",
+          "A. Vakhrushev",
+          "A. Lukyanenko",
+          "V. Ilin",
+          "D. Gorodkov",
+          "N. Bogachev",
+          "I. Gaiur",
+          "M. Zaitsev",
+          "F. Petrov",
+          "L. Petrov",
+          "T. Gaintseva",
+          "A. Gavrilova",
+          "M. N. Smirnov",
+          "N. Kalinin",
+          "A. Khan",
+          "K. Jung",
+          "H. Mousset",
+          "H. Isambert",
+          "O. Debeaupuis"
+        ],
+        "locator": "§8.8, Conjecture 16, printed pp. 74–75, with §4.2.1 for the consecutive generators.",
+        "path": "README.md",
+        "prior_credit": "The CayleyPy collaboration posed all three clauses in arXiv v1. The pinned TrureTuring development refutes both readings through the four-cycle clause at L = 2, N = 5 (ShrunkenGrassmannianConjectureSixteenRefutation.result, issue #10252). The repository also records a separate proof of the three-cycle clause and a separate refutation of the five-cycle clause in the full ordered-count range.",
+        "revision": "d5d4805b085df6d7f5a1069cbcab4209ed19b198",
+        "sha256": "201b6f89920b00cb457a4798f64817b0326dd9eb353ecb5267bbef82b31da620"
+      },
+      "state": "preparing",
+      "target_digest": "c6567bc911c76916a7121e4dc1cccd1421c4d2fbed275458b5520a668ff031e1"
+    }
+  }
 }

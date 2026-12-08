@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The start indices run from 0 through N−k inclusive. At L = N there is one vertex. At N = 5 and k = 4 there are exactly two windows.",
+      "clause": "graph",
+      "conclusion": "The exact generator moves preserve length and the zero count, so the reachability recursion takes place in the required Schreier graph.",
+      "definitions": "False represents zero. List segments isolate one non-wrapping window. Rotating it by 1 and k−1 gives mutually inverse generator actions.",
+      "dependencies": "Mathlib boolean count, list rotation and the frozen step and vertex definitions.",
+      "hypotheses": "For k = 3, 4 the source range is N > k and 2 ≤ L ≤ N. For k = 5 the eventual cutoff may be raised to enforce N > 5 and L ≤ N.",
+      "nonvacuity": "The block word 0^L1^(N−L) supplies a vertex for every admissible pair.",
+      "quantifiers": "The vertices comprise all length-N words with L zeros. Every fitting start position and both directions are allowed.",
+      "scope_and_credit": "CayleyPy collaboration, arXiv:2603.22195v1, §4.2.1, §8.1 and §8.8, pp. 74–75.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reach at budget 0 is equality. For a one-vertex graph both statistics are zero.",
+      "clause": "distance",
+      "conclusion": "Either statistic can be used uniformly in the translated question and formula conjunction. This includes the literal diameter reading and the central-state reading used in related computations.",
+      "definitions": "Reach k m is reachability in at most m moves. Taking the least common bound gives the maximum of shortest-path distances.",
+      "dependencies": "Mathlib natural-number infimum and the frozen reachability and center definitions.",
+      "hypotheses": "The graphs are finite and connected on the source domain. The generators give S_N for even k and A_N for odd k. The latter acts transitively on these binary words since the stabilizer has an odd transposition on a repeated letter.",
+      "nonvacuity": "For k = 4, L = 2, N = 5 each distance statistic is 3, as checked over all ten vertices.",
+      "quantifiers": "The bound for eccentricity ranges over every destination from the specified central word. The diameter bound ranges over all ordered pairs of vertices.",
+      "scope_and_credit": "CayleyPy arXiv v1, §8.8 and §10.1, Definitions 2–4. The pinned TrureTuring claim records both readings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint L = 2 and the one-vertex endpoint L = N are included. Both translations retain the source question mark.",
+      "clause": "three-cycle",
+      "conclusion": "The three-cycle distance statistic equals the displayed ceiling for either fixed reading.",
+      "definitions": "For nonnegative a, natural division (a+1)/2 equals the ceiling of a/2.",
+      "dependencies": "First conjunct of cayleyPy16Conjecture. The fixed TrureTuring ThreeCycleDiameter.result independently proves the clause.",
+      "hypotheses": "The graph uses consecutive 3-cycles and their inverses.",
+      "nonvacuity": "L = 2, N = 4 is in range and has six vertices.",
+      "quantifiers": "Every pair with 2 ≤ L ≤ N and N > 3 is included.",
+      "scope_and_credit": "CayleyPy collaboration, Conjecture 16 p. 74. C9C9 treats the three-cycle clause alone.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness is at the minimum N and L allowed. The 3-divisible branch and the endpoint L = N also appear in the target.",
+      "clause": "four-cycle",
+      "conclusion": "The target asserts equality with the given formula. At L = 2, N = 5 its right side is 2, while both actual statistics are 3.",
+      "definitions": "The Lean conditional tests exact divisibility and computes the printed integer or floor expression in the corresponding branch.",
+      "dependencies": "Second conjunct of cayleyPy16Conjecture. Fixed TrureTuring ShrunkenGrassmannianConjectureSixteenRefutation.result supplies the exact-target adapter.",
+      "hypotheses": "Use the four-cycle moves with inverse closure. In particular the case N = 5, L = 2 satisfies all bounds.",
+      "nonvacuity": "The graph at L = 2, N = 5 has ten vertices. The word 11010 has distance 3 from 00111 under the two windows and their inverse moves.",
+      "quantifiers": "Every pair with 2 ≤ L ≤ N and N > 4 is included.",
+      "scope_and_credit": "CayleyPy collaboration, Conjecture 16 p. 74. TrureTuring issue #10252 and the fixed result give the refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every finite cutoff can be increased, and pairs above it include equal counts as well as either unequal ordering.",
+      "clause": "five-cycle",
+      "conclusion": "The five-cycle statistic has the printed eventual formula in the selected reading.",
+      "definitions": "Natural quotients implement the floors. The indicator product is 1 precisely when both congruences hold. The subtraction is nonnegative for both counts at least six, so natural subtraction agrees with the printed expression on an equivalent eventual range.",
+      "dependencies": "Third conjunct and cayleyPy16FormulaFive. Fixed TrureTuring FiveCycleRefutation.result separately disproves this full eventual clause for either statistic.",
+      "hypotheses": "The two bounds with cutoff at least six imply L ≤ N and N > 5. Any cutoff in either statement can be raised to at least six.",
+      "nonvacuity": "For every cutoff there are admissible pairs with N = 2 max(C,6) and L = max(C,6).",
+      "quantifiers": "One cutoff works for all ordered pairs of sufficiently large zero and one counts. Both orders, including complementary pairs, are present.",
+      "scope_and_credit": "CayleyPy collaboration, Conjecture 16 p. 75. TrureTuring issue #37866 uses complementary counts. The restriction to the smaller count would be a different statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The k = 3 and k = 5 clauses remain at their full source ranges in each branch.",
+      "clause": "full-conjecture",
+      "conclusion": "A counterexample within one clause for both readings disproves the complete disjunction. The k = 4 instance supplies both failures.",
+      "definitions": "The disjunction contains the full formula family in each branch.",
+      "dependencies": "Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The adapter transports both statistics to pinned TrureTuring at e06a13acafb2078b0f9de23b9d7aeb845b287ea0.",
+      "hypotheses": "The graph, central word, both statistics and all three ranges are defined in the frozen target.",
+      "nonvacuity": "At N = 5 and L = 2 both readings disagree with the k = 4 formula. All ten vertices are covered by the independent distance computation.",
+      "quantifiers": "One choice of distance statistic governs the entire conjunction and every pair of parameters in its clauses.",
+      "scope_and_credit": "Original-conjecture credit belongs to the CayleyPy collaboration. The fixed TrureTuring result is the source of the complete formal disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5f90f3b93972162d1bac79c54146ccf484ff49e06dd203b339824d292ee95efc",
+  "repository": "lean4human/L4H-20261208-025331-C9C8-CayleyPy4Conjecture16",
+  "reviewer_operation": "site-review-OL5frlwbQ0X4AsiVFtsesRnfRyFSSpkCqUp_Wp2cBrc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the v1 PDF, the two portal previews and the exact Git manuscript and Target.lean at the review coordinates. The statement keeps the three inverse-closed clauses, fitting consecutive windows, both rotations, the stated center, the source divisibility and congruence conditions, and the full eventual range. It specifies both the literal graph diameter and the basepoint interpretation. I checked the frozen target and full negation against pinned Lean and TrureTuring. Independent BFS on all ten words at k = 4, L = 2, N = 5 gives eccentricity and diameter 3 versus the formula value 2. The original paper poses the formulas as a conjecture, and the later Lean development is credited separately. I compared the same-source catalog candidates by graph, generator and clause scope and found no equivalent target.",
+  "source_digest": "201b6f89920b00cb457a4798f64817b0326dd9eb353ecb5267bbef82b31da620",
+  "target_id": "proposition"
+}

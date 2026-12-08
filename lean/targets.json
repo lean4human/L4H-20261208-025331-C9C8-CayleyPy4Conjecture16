@@ -24,6 +24,30 @@
           "value": "这些公式刻画连续循环施赖尔图的精确距离。D 的两种取法分别对应从指定二进制词出发的最大距离和遍历所有起点得到的最大距离。"
         }
       },
+      "review": {
+        "boundary_cases": "N > k, L ≥ 2 for k = 3,4 and the singleton case L = N included. The k = 5 cutoff may be increased to six.",
+        "correspondence": {
+          "conclusion": "Ask whether all three clauses hold for the diameter or all three hold for the center eccentricity.",
+          "correspondence": "Both rotations generate exactly the source moves. The three formulas use natural division for floor and ceiling, a divisibility branch for four-cycles and the pair of congruences for five-cycles. The same statistic occurs throughout each branch.",
+          "definitions": "Binary words with fixed zero count, consecutive non-wrapping cycles and their inverses, the center 0^L1^(N−L), bounded reachability, and the infima that compute eccentricity and diameter.",
+          "hypotheses": "For k = 3 and 4 use N > k and 2 ≤ L ≤ N. For k = 5 there is a single eventual cutoff on both letter counts.",
+          "reviewer": "site-review-OL5frlwbQ0X4AsiVFtsesRnfRyFSSpkCqUp_Wp2cBrc",
+          "scope": "The complete inverse-closed Conjecture 16 is preserved. Both orderings of letter counts occur in the eventual clause. The checked counterexample uses k = 4, N = 5 and L = 2.",
+          "source_statement": "A. Chervov et al., CayleyPy-4, arXiv:2603.22195v1, §8.8 Conjecture 16, pp. 74–75, with §§4.2.1 and 8.1 for generators and §10.1 for the two distance notions."
+        },
+        "dependencies": "Frozen Mathlib-only target. The independently checked adapter uses precisely the cited fixed TrureTuring result.",
+        "domains": "Finite length-N word graphs for k in {3,4,5}, with fixed natural zero count L and one count N−L.",
+        "evidence": {
+          "audit_sha256": "488fe21d93bf69a5f3cdae34e89f46a642927281c37b4c50d05d1e399274e7ad",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5f90f3b93972162d1bac79c54146ccf484ff49e06dd203b339824d292ee95efc"
+        },
+        "nonvacuity": "Every admissible graph contains the specified block word. At the witness parameters it has ten vertices and both distances attain three.",
+        "preparer": "site-publication-d5d4805b085df6d7f5a1069cbcab4209ed19b198",
+        "reviewer": "site-review-OL5frlwbQ0X4AsiVFtsesRnfRyFSSpkCqUp_Wp2cBrc",
+        "source_sha256": "201b6f89920b00cb457a4798f64817b0326dd9eb353ecb5267bbef82b31da620",
+        "target_digest": "c6567bc911c76916a7121e4dc1cccd1421c4d2fbed275458b5520a668ff031e1"
+      },
       "source": {
         "authors": [
           "A. Chervov",
@@ -77,7 +101,7 @@
         "revision": "d5d4805b085df6d7f5a1069cbcab4209ed19b198",
         "sha256": "201b6f89920b00cb457a4798f64817b0326dd9eb353ecb5267bbef82b31da620"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c6567bc911c76916a7121e4dc1cccd1421c4d2fbed275458b5520a668ff031e1"
     }
   }

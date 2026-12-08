@@ -1,0 +1,148 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(k\\in\\{3,4,5\\}\\), \\(N>k\\), and \\(0\\le L\\le N\\). The vertices of the Schreier graph \\(\\mathrm{Gr}(L,N,k)\\) of \\(S_N/(S_L\\times S_{N-L})\\) are the words of length \\(N\\) with exactly \\(L\\) zeros and \\(N-L\\) ones. A move applies \\((i,i+1,\\ldots,i+k-1)\\) or its inverse to the positions of a word, with \\(0\\le i\\le N-k\\). Thus it rotates a contiguous length-\\(k\\) block by one position in either direction.",
+      "id": "graph",
+      "lean_fragment": "∃ i, i + k ≤ x.length ∧ (y = cayleyPy16RotateLeft k i x ∨ y = cayleyPy16RotateRight k i x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The distinguished central word is \\(c=0^L1^{N-L}\\).",
+      "id": "distance",
+      "lean_fragment": "noncomputable def cayleyPy16Eccentricity (k L N : ℕ) : ℕ :=\n  sInf {m | ∀ y, cayleyPy16Vertex L N y → cayleyPy16Reach k m (cayleyPy16Center L N) y}\n\nnoncomputable def cayleyPy16Diameter (k L N : ℕ) : ℕ :=\n  sInf {m | ∀ x y, cayleyPy16Vertex L N x → cayleyPy16Vertex L N y → cayleyPy16Reach k m x y}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For \\(k=3\\) and \\(L\\ge 2\\) (the paper prints “\\(L\\ge 2\\)(?)”),\n   \\[D(3,L,N)=\\left\\lceil\\frac{L(N-L)}{2}\\right\\rceil.\\]",
+      "id": "three-cycle",
+      "lean_fragment": "∀ L N : ℕ, 2 ≤ L → L ≤ N → 3 < N → D 3 L N = (L * (N - L) + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For \\(k=4\\) and \\(L\\ge 2\\),\n   \\[D(4,L,N)=\n   \\begin{cases}\n   (L/3)(N-L), & 3\\mid L,\\\\\n   \\left\\lfloor\\frac{L(N-L)+2}{3}\\right\\rfloor, & 3\\nmid L.\n   \\end{cases}\\]",
+      "id": "four-cycle",
+      "lean_fragment": "if 3 ∣ L then L / 3 * (N - L) else (L * (N - L) + 2) / 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. For \\(k=5\\), “\\(N,L,N-L\\) large enough” means that there is a single cutoff \\(C\\) such that the equality holds for every pair with \\(L\\ge C\\) and \\(N-L\\ge C\\).\n   \\[D(5,L,N)=\\left\\lfloor\\frac{LN+2}{4}\\right\\rfloor\n   -2\\left\\lfloor\\frac{L^2}{8}\\right\\rfloor\n   -\\mathbf 1_{L\\equiv 2\\pmod 4}\\,\\mathbf 1_{N\\equiv 2\\pmod 4}.\\]",
+      "id": "five-cycle",
+      "lean_fragment": "(∃ C : ℕ, ∀ L N : ℕ, C ≤ L → C ≤ N - L → D 5 L N = cayleyPy16FormulaFive L N)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do all three assertions hold with \\(D\\) equal to the graph diameter \\(\\max_{x,y}d(x,y)\\), or do all three hold with \\(D\\) equal to the eccentricity \\(\\max_y d(c,y)\\) of the central word?",
+      "id": "full-conjecture",
+      "lean_fragment": "cayleyPy16Conjecture cayleyPy16Eccentricity ∨ cayleyPy16Conjecture cayleyPy16Diameter",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d5d4805b085df6d7f5a1069cbcab4209ed19b198",
+  "reading": {
+    "en": {
+      "contribution": "The question tests the three source formulas at their respective ranges for graph diameter and for eccentricity of the specified block word.",
+      "credit": "A. Chervov and the CayleyPy collaboration posed Conjecture 16 in the 23 March 2026 arXiv v1. The fixed TrureTuring development refutes both readings via the four-cycle case in issue #10252 and records the separate three- and five-cycle results.",
+      "motivation": "Exact distance formulas test the shrinkage principle for binary-word Schreier graphs with consecutive-cycle moves.",
+      "statement": "Let \\(k\\in\\{3,4,5\\}\\), \\(N>k\\), and \\(0\\le L\\le N\\). The vertices of the Schreier graph \\(\\mathrm{Gr}(L,N,k)\\) of \\(S_N/(S_L\\times S_{N-L})\\) are the words of length \\(N\\) with exactly \\(L\\) zeros and \\(N-L\\) ones. A move applies \\((i,i+1,\\ldots,i+k-1)\\) or its inverse to the positions of a word, with \\(0\\le i\\le N-k\\). Thus it rotates a contiguous length-\\(k\\) block by one position in either direction. The distinguished central word is \\(c=0^L1^{N-L}\\).\n\nFor a statistic \\(D(k,L,N)\\), consider the three assertions of Conjecture 16.\n\n1. For \\(k=3\\) and \\(L\\ge 2\\) (the paper prints “\\(L\\ge 2\\)(?)”),\n   \\[D(3,L,N)=\\left\\lceil\\frac{L(N-L)}{2}\\right\\rceil.\\]\n2. For \\(k=4\\) and \\(L\\ge 2\\),\n   \\[D(4,L,N)=\n   \\begin{cases}\n   (L/3)(N-L), & 3\\mid L,\\\\\n   \\left\\lfloor\\frac{L(N-L)+2}{3}\\right\\rfloor, & 3\\nmid L.\n   \\end{cases}\\]\n3. For \\(k=5\\), “\\(N,L,N-L\\) large enough” means that there is a single cutoff \\(C\\) such that the equality holds for every pair with \\(L\\ge C\\) and \\(N-L\\ge C\\).\n   \\[D(5,L,N)=\\left\\lfloor\\frac{LN+2}{4}\\right\\rfloor\n   -2\\left\\lfloor\\frac{L^2}{8}\\right\\rfloor\n   -\\mathbf 1_{L\\equiv 2\\pmod 4}\\,\\mathbf 1_{N\\equiv 2\\pmod 4}.\\]\n\nDo all three assertions hold with \\(D\\) equal to the graph diameter \\(\\max_{x,y}d(x,y)\\), or do all three hold with \\(D\\) equal to the eccentricity \\(\\max_y d(c,y)\\) of the central word?",
+      "title": "CayleyPy-4 Conjecture 16 on inverse-closed consecutive-cycle Schreier graphs"
+    },
+    "zh": {
+      "contribution": "按猜想的三个原始参数范围核对公式，分别考虑图直径和指定中心词的离心率。",
+      "credit": "A. Chervov 等 CayleyPy 合作者在 2026 年 3 月 23 日的 arXiv v1 提出猜想 16。固定提交的 TrureTuring 通过第 10252 号议题的四循环反例否证两种读法，并记录三循环和五循环条款各自的结论。",
+      "motivation": "连续循环生成的二进制词施赖尔图给出了检验收缩原理的精确距离问题。",
+      "statement": "设 \\(k\\in\\{3,4,5\\}\\)、\\(N>k\\) 且 \\(0\\le L\\le N\\)。\\(S_N/(S_L\\times S_{N-L})\\) 的施赖尔图 \\(\\mathrm{Gr}(L,N,k)\\) 以长度为 \\(N\\)、恰有 \\(L\\) 个零和 \\(N-L\\) 个一的二进制词为顶点。每步在词的位置上施加循环 \\((i,i+1,\\ldots,i+k-1)\\) 或其逆，其中 \\(0\\le i\\le N-k\\)。也就是把一个连续的长 \\(k\\) 区块向左或向右循环移一位。指定的中心词为 \\(c=0^L1^{N-L}\\)。\n\n对距离统计量 \\(D(k,L,N)\\)，猜想 16 包含以下三个条款。\n\n1. 当 \\(k=3\\)、\\(L\\ge 2\\) 时（原文在“\\(L\\ge 2\\)”后标有问号），\n   \\[D(3,L,N)=\\left\\lceil\\frac{L(N-L)}{2}\\right\\rceil.\\]\n2. 当 \\(k=4\\)、\\(L\\ge 2\\) 时，\n   \\[D(4,L,N)=\n   \\begin{cases}\n   (L/3)(N-L), & 3\\mid L,\\\\\n   \\left\\lfloor\\frac{L(N-L)+2}{3}\\right\\rfloor, & 3\\nmid L.\n   \\end{cases}\\]\n3. 当 \\(k=5\\) 时，“\\(N,L,N-L\\) 充分大”指存在统一下界 \\(C\\)，对所有满足 \\(L\\ge C\\) 且 \\(N-L\\ge C\\) 的参数对都有\n   \\[D(5,L,N)=\\left\\lfloor\\frac{LN+2}{4}\\right\\rfloor\n   -2\\left\\lfloor\\frac{L^2}{8}\\right\\rfloor\n   -\\mathbf 1_{L\\equiv 2\\pmod 4}\\,\\mathbf 1_{N\\equiv 2\\pmod 4}.\\]\n\n取 \\(D\\) 为图的直径 \\(\\max_{x,y}d(x,y)\\) 或中心词的离心率 \\(\\max_y d(c,y)\\)，是否至少有一种取法使三个条款同时成立？",
+      "title": "CayleyPy-4 猜想 16：逆闭连续循环施赖尔图的直径"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-025331-C9C8-CayleyPy4Conjecture16",
+  "review_scope": {
+    "boundary_cases": "N > k, L ≥ 2 for k = 3,4 and the singleton case L = N included. The k = 5 cutoff may be increased to six.",
+    "correspondence": {
+      "conclusion": "Ask whether all three clauses hold for the diameter or all three hold for the center eccentricity.",
+      "correspondence": "Both rotations generate exactly the source moves. The three formulas use natural division for floor and ceiling, a divisibility branch for four-cycles and the pair of congruences for five-cycles. The same statistic occurs throughout each branch.",
+      "definitions": "Binary words with fixed zero count, consecutive non-wrapping cycles and their inverses, the center 0^L1^(N−L), bounded reachability, and the infima that compute eccentricity and diameter.",
+      "hypotheses": "For k = 3 and 4 use N > k and 2 ≤ L ≤ N. For k = 5 there is a single eventual cutoff on both letter counts.",
+      "reviewer": "site-review-OL5frlwbQ0X4AsiVFtsesRnfRyFSSpkCqUp_Wp2cBrc",
+      "scope": "The complete inverse-closed Conjecture 16 is preserved. Both orderings of letter counts occur in the eventual clause. The checked counterexample uses k = 4, N = 5 and L = 2.",
+      "source_statement": "A. Chervov et al., CayleyPy-4, arXiv:2603.22195v1, §8.8 Conjecture 16, pp. 74–75, with §§4.2.1 and 8.1 for generators and §10.1 for the two distance notions."
+    },
+    "dependencies": "Frozen Mathlib-only target. The independently checked adapter uses precisely the cited fixed TrureTuring result.",
+    "domains": "Finite length-N word graphs for k in {3,4,5}, with fixed natural zero count L and one count N−L.",
+    "nonvacuity": "Every admissible graph contains the specified block word. At the witness parameters it has ten vertices and both distances attain three.",
+    "preparer": "site-publication-d5d4805b085df6d7f5a1069cbcab4209ed19b198",
+    "reviewer": "site-review-OL5frlwbQ0X4AsiVFtsesRnfRyFSSpkCqUp_Wp2cBrc",
+    "source_sha256": "201b6f89920b00cb457a4798f64817b0326dd9eb353ecb5267bbef82b31da620",
+    "target_digest": "c6567bc911c76916a7121e4dc1cccd1421c4d2fbed275458b5520a668ff031e1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Chervov",
+      "F. Levkovich-Maslyuk",
+      "A. Smolensky",
+      "F. Khafizov",
+      "I. Kiselev",
+      "D. Melnikov",
+      "I. Koltsov",
+      "S. Kudashev",
+      "D. Shiltsov",
+      "M. Obozov",
+      "S. Krymskii",
+      "V. Kirova",
+      "E.V. Konstantinova",
+      "A. Soibelman",
+      "S. Galkin",
+      "L. Grunwald",
+      "A. Kotov",
+      "A. Alexandrov",
+      "S. Lytkin",
+      "D. Fedoriaka",
+      "A. Chevychelov",
+      "Z. Kogan",
+      "A. Natyrova",
+      "L. Cheldieva",
+      "O. Nikitina",
+      "S. Fironov",
+      "A. Vakhrushev",
+      "A. Lukyanenko",
+      "V. Ilin",
+      "D. Gorodkov",
+      "N. Bogachev",
+      "I. Gaiur",
+      "M. Zaitsev",
+      "F. Petrov",
+      "L. Petrov",
+      "T. Gaintseva",
+      "A. Gavrilova",
+      "M. N. Smirnov",
+      "N. Kalinin",
+      "A. Khan",
+      "K. Jung",
+      "H. Mousset",
+      "H. Isambert",
+      "O. Debeaupuis"
+    ],
+    "locator": "§8.8, Conjecture 16, printed pp. 74–75, with §4.2.1 for the consecutive generators.",
+    "path": "README.md",
+    "prior_credit": "The CayleyPy collaboration posed all three clauses in arXiv v1. The pinned TrureTuring development refutes both readings through the four-cycle clause at L = 2, N = 5 (ShrunkenGrassmannianConjectureSixteenRefutation.result, issue #10252). The repository also records a separate proof of the three-cycle clause and a separate refutation of the five-cycle clause in the full ordered-count range.",
+    "revision": "d5d4805b085df6d7f5a1069cbcab4209ed19b198",
+    "sha256": "201b6f89920b00cb457a4798f64817b0326dd9eb353ecb5267bbef82b31da620"
+  },
+  "source_digest": "201b6f89920b00cb457a4798f64817b0326dd9eb353ecb5267bbef82b31da620",
+  "sources": {
+    "README.md": {
+      "sha256": "201b6f89920b00cb457a4798f64817b0326dd9eb353ecb5267bbef82b31da620"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Bool.Count\nimport Mathlib.Order.Lattice.Nat\n\n/-- Rotate a consecutive window of length `k` one place to the left. -/\ndef cayleyPy16RotateLeft (k i : ℕ) (x : List Bool) : List Bool :=\n  x.take i ++ ((x.drop i).take k).rotate 1 ++ x.drop (i + k)\n\n/-- Rotate the same window one place to the right. -/\ndef cayleyPy16RotateRight (k i : ℕ) (x : List Bool) : List Bool :=\n  x.take i ++ ((x.drop i).take k).rotate (k - 1) ++ x.drop (i + k)\n\ndef cayleyPy16Step (k : ℕ) (x y : List Bool) : Prop :=\n  ∃ i, i + k ≤ x.length ∧ (y = cayleyPy16RotateLeft k i x ∨ y = cayleyPy16RotateRight k i x)\n\n/-- Reachability in at most `m` moves. -/\ndef cayleyPy16Reach (k : ℕ) : ℕ → List Bool → List Bool → Prop\n  | 0, x, y => y = x\n  | m + 1, x, y => cayleyPy16Reach k m x y ∨ ∃ z, cayleyPy16Reach k m x z ∧ cayleyPy16Step k z y\n\ndef cayleyPy16Vertex (L N : ℕ) (x : List Bool) : Prop :=\n  x.length = N ∧ x.count false = L\n\ndef cayleyPy16Center (L N : ℕ) : List Bool :=\n  List.replicate L false ++ List.replicate (N - L) true\n\nnoncomputable def cayleyPy16Eccentricity (k L N : ℕ) : ℕ :=\n  sInf {m | ∀ y, cayleyPy16Vertex L N y → cayleyPy16Reach k m (cayleyPy16Center L N) y}\n\nnoncomputable def cayleyPy16Diameter (k L N : ℕ) : ℕ :=\n  sInf {m | ∀ x y, cayleyPy16Vertex L N x → cayleyPy16Vertex L N y → cayleyPy16Reach k m x y}\n\ndef cayleyPy16FormulaFour (L N : ℕ) : ℕ :=\n  if 3 ∣ L then L / 3 * (N - L) else (L * (N - L) + 2) / 3\n\ndef cayleyPy16FormulaFive (L N : ℕ) : ℕ :=\n  (L * N + 2) / 4 - 2 * (L ^ 2 / 8) - (if L % 4 = 2 ∧ N % 4 = 2 then 1 else 0)\n\n/-- One fixed interpretation of the statistic is used in all three clauses.\nThe eventual cutoff in the last clause can always be enlarged to at least six. -/\ndef cayleyPy16Conjecture (D : ℕ → ℕ → ℕ → ℕ) : Prop :=\n  (∀ L N : ℕ, 2 ≤ L → L ≤ N → 3 < N → D 3 L N = (L * (N - L) + 1) / 2) ∧\n  (∀ L N : ℕ, 2 ≤ L → L ≤ N → 4 < N → D 4 L N = cayleyPy16FormulaFour L N) ∧\n  (∃ C : ℕ, ∀ L N : ℕ, C ≤ L → C ≤ N - L → D 5 L N = cayleyPy16FormulaFive L N)\n\ndef wishpool_target_prop : Prop :=\n  cayleyPy16Conjecture cayleyPy16Eccentricity ∨ cayleyPy16Conjecture cayleyPy16Diameter\n",
+    "state": "preparing",
+    "target_digest": "c6567bc911c76916a7121e4dc1cccd1421c4d2fbed275458b5520a668ff031e1"
+  },
+  "target_id": "proposition"
+}
